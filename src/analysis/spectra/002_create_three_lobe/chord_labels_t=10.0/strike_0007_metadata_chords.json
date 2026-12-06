@@ -1,0 +1,29 @@
+{
+    "experiment_name": "strike_0007_metadata",
+    "pitch_material": {
+        "intervals": [
+            [
+                "P4",
+                198.0
+            ],
+            [
+                "m2",
+                383.0
+            ],
+            [
+                "m2",
+                768.25
+            ],
+            [
+                "m2",
+                1038.875
+            ],
+            [
+                "M3",
+                1070.375
+            ]
+        ],
+        "chords": []
+    },
+    "tolerance": 10.0
+}

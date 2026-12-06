@@ -1,0 +1,32 @@
+{
+    "experiment_name": "strike_0006_metadata",
+    "audio_filename": "C:\\Users\\gusta\\Documents\\VSCode\\Resynthesis\\src\\instruments\\modalys\\execution\\outputs\\014_create_weird_curve_5_7\\strike_0006.wav",
+    "sample_rate": 44100,
+    "duration": 10.0,
+    "rms_amplitude": 0.08005912585314325,
+    "max_amplitude": 0.03279642434677519,
+    "peak_frequencies": [
+        345.875,
+        479.0,
+        385.5,
+        966.125,
+        955.75,
+        253.5,
+        789.5,
+        352.5,
+        1088.125,
+        392.875
+    ],
+    "peak_magnitudes": [
+        0.03279642434677519,
+        0.026719072599510264,
+        0.021116214273372604,
+        0.017001577273773695,
+        0.013194800138833772,
+        0.012853296213619315,
+        0.01145859622690753,
+        0.011418591325266375,
+        0.009448824544949094,
+        0.009220888543428929
+    ]
+}

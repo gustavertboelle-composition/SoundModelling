@@ -1,0 +1,30 @@
+{
+    "function_name": "create_sphere",
+    "parameters": [
+        0.3
+    ],
+    "start_s": 0.0,
+    "end_s": 1.0,
+    "start_t": 0.0,
+    "end_t": 1.0,
+    "save": true,
+    "modes": 60,
+    "points": [
+        [
+            0.0,
+            0.0
+        ],
+        [
+            0.0,
+            1.0
+        ],
+        [
+            1.0,
+            0.0
+        ],
+        [
+            1.0,
+            1.0
+        ]
+    ]
+}

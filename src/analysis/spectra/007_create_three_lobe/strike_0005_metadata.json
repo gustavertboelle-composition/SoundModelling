@@ -1,0 +1,32 @@
+{
+    "experiment_name": "strike_0005_metadata",
+    "audio_filename": "C:\\Users\\gusta\\Documents\\VSCode\\Resynthesis\\src\\instruments\\modalys\\execution\\outputs\\007_create_three_lobe\\strike_0005.wav",
+    "sample_rate": 44100,
+    "duration": 10.0,
+    "rms_amplitude": 0.07320027622233992,
+    "max_amplitude": 0.02315730294053453,
+    "peak_frequencies": [
+        170.75,
+        170.0,
+        2147.5,
+        967.75,
+        1303.125,
+        1304.125,
+        1289.0,
+        2032.5,
+        1032.625,
+        2016.375
+    ],
+    "peak_magnitudes": [
+        0.018079435943853497,
+        0.012644545139723733,
+        0.010648664718389938,
+        0.008935016019439234,
+        0.008914829133086583,
+        0.00769090315688312,
+        0.006010039975972669,
+        0.005806257106328438,
+        0.00556128690300818,
+        0.005479553904017944
+    ]
+}

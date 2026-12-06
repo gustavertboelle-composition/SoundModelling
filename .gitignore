@@ -1,0 +1,31 @@
+
+# Local Python environments
+.venv/
+venv/
+env/
+
+# Private coursework and experimental project data
+assigments/
+projects/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build and packaging artefacts
+build/
+dist/
+*.egg-info/
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,32 @@
+{
+    "experiment_name": "strike_0002_metadata",
+    "audio_filename": "C:\\Users\\gusta\\Documents\\VSCode\\Resynthesis\\src\\instruments\\modalys\\execution\\outputs\\009_create_sphere\\strike_0002.wav",
+    "sample_rate": 44100,
+    "duration": 10.0,
+    "rms_amplitude": 0.09713192275133617,
+    "max_amplitude": 0.05058752565127269,
+    "peak_frequencies": [
+        361.25,
+        392.625,
+        294.375,
+        414.625,
+        433.75,
+        394.875,
+        427.375,
+        343.5,
+        377.125,
+        299.5
+    ],
+    "peak_magnitudes": [
+        0.05058752565127269,
+        0.037808521162268884,
+        0.029925617580384825,
+        0.023436793670394154,
+        0.020743171263849294,
+        0.0030346882792736136,
+        0.0029284248399074507,
+        0.0024366844572275836,
+        0.001812985549326855,
+        0.0017354147212186475
+    ]
+}
