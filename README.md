@@ -1,88 +1,72 @@
-# Resynthesis
+# Sound Modelling
 
 ## Overview
 
-This project is for analysing the partials of .wav files using FFT analysis, as well as synthesizing sounds using techniques like additive synthesis and cross synthesis.
-
+This project has two major components:
+1. **Sound analysis and synthesis**: Done in Python and using audio samples. 
+2. **Physical instrument modelling**: Done in Lua using IRCAM Modalys, with pipeline orchestration done in Python.
 ## Capabilities
 
-- To extract partials from a given window of a .wav sample.
-- To track the evolution of partials in a given .wav sample. Note that partials are treated as static, so the script only tracks amplitude envelopes.
-- To reconstruct the original sound material as a sum of sine waves.
-- Experiment with additional manipulation of the source material.
+### Resynthesis
+- Extract spectral partials from a selected window of a WAV recording.
+- Track partial frequencies and amplitudes over time.
+- Reconstruct audio by synthesizing tracked partials as sine waves.
+- Apply additional processing, including cross-synthesis.
 
+### Instruments
+- Define custom Modalys instruments using 3D parametric surfaces and other Modalys features.
+- Generate samples across combinations of instrument parameters.
+- Analyze experiment spectra and classify pitch material as intervals or chords using `pitch_material.json`.
 ## Architecture
 
-```
-Resynthesis/
-│
-├── README.md
-├── requirements.txt
-│
-├── src/
-│   └── resynthesis/
-│       ├── __init__.py
-│       ├── create_project.py
-│       ├── create_experiment.py
-│       ├── analysis/
-│       ├── tracking/
-│       ├── synthesis/
-│       ├── visualization/
-│       └── data/
-│
-├── projects/
-│   ├── project_001/
-│   │   ├── input/
-│   │   ├── data/
-│   │   ├── output/
-│   │   └── experiments/
-│   │
-│   ├── project_002/
-│   │   ├── input/
-│   │   ├── data/
-│   │   ├── output/
-│   │   └── experiments/
-│   │
-│   └── project_003/
-│       ├── input/
-│       ├── data/
-│       ├── output/
-│       └── experiments/
-│           ├── exp_001/
-│           │   ├── config.json
-│           │   ├── data/
-│           │   ├── output/
-│           │   └── results.json
-│           │
-│           ├── exp_002/
-│           │   ├── config.json
-│           │   ├── data/
-│           │   ├── output/
-│           │   └── results.json
-│           │
-│           └── exp_003/
-│               ├── config.json
-│               ├── data/
-│               ├── output/
-│               └── results.json
-│
-└── tests/
+The repository has a Python package, standalone analysis tools, Modalys instrument scripts, and project data:
 
+```text
+src/
++-- resynthesis/                 # Package: audio analysis and resynthesis
+|   +-- analysis/                # Spectrum frames, peaks, and partial tracking
+|   +-- data/                    # Shared data structures
+|   +-- synthesis/               # Additive and cross synthesis
+|   +-- create_project.py        # Project folder scaffold
+|   `-- create_experiment.py     # Experiment folder scaffold
++-- analysis/                    # Spectrum extraction and classification scripts/data
+`-- instruments/modalys/         # Modalys Lua, geometry, and execution tools
+projects/                        # Per-project input, data, output, experiments
+tests/                           # Automated tests
+requirements.txt                 # Python dependencies
+pyproject.toml                   # Package metadata and src layout
 ```
 
-## Directory Explanation
-
-- `src/` contains all shared project code
-- `tests/` contains all unit tests
-- `projects/` holds the sub-directories at the project-level.
-- `project/project_*/` folder contains `input/`, `data/`, `output/`, `experiments/` and `project.json`. 
-- `project/project_*/experiments/` mirrors the structure of `projects/` in order to hold its inputs and outputs separately from deliverables.
-
+Each project created by `create_project.py` contains `input/`, `data/`, `output/`, and `experiments/`. Experiments are stored under that project's `experiments/` directory. The current scaffold script creates the experiment directory only; it does not yet populate configuration or result files.
 ## Usage
 
-Run `create_project.py` with the name of the project as the first argument in order to create a new project directory.
+Install the Python dependencies from the repository root:
 
-Run `create_experiment.py` with the name of the project and the name of the experiment as the first two arguments. Project must exist already and experiments must be uniquely named.
+```bash
+python -m pip install -r requirements.txt
+```
 
+Create a project and then an experiment. Run these commands from the repository root; the scripts resolve `projects/` relative to their own location:
+
+```bash
+python src/resynthesis/create_project.py my_project
+python src/resynthesis/create_experiment.py my_project first_trial
+```
+
+The experiment directory is given a generated name such as `exp_001_first_trial`. Its number is based on the number of entries already in the experiments directory. Project names should be new because project creation uses `mkdir()` without allowing an existing project directory.
+
+The main audio scripts can also be run directly. For example, generate tracked partials from a WAV file by specifying frequency spacing and duration:
+
+```bash
+python src/resynthesis/analysis/generate_partials_json.py path/to/input.wav 1.0 2.0
+```
+
+Optional analysis settings, including start time, channel, prominence, tracking tolerance, and frame rate, are available as command-line flags. Add `--help` to a script for its full argument list. Additive synthesis accepts a partials JSON file and writes a resynthesized WAV:
+
+```bash
+python src/resynthesis/synthesis/additive_synthesis.py path/to/partials.json
+```
+
+Some scripts write outputs relative to the input file or their own source directories. Modalys tools also require the Modalys executable and are not covered by the Python dependency installation above.
 ## Methodology
 

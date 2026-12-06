@@ -5,7 +5,7 @@ venv/
 env/
 
 # Private coursework and experimental project data
-assigments/
+assignments/
 projects/
 
 # Python-generated files
