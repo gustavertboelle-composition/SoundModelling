@@ -5,6 +5,8 @@
 This project has two major components:
 1. **Sound analysis and synthesis**: Done in Python and using audio samples. 
 2. **Physical instrument modelling**: Done in Lua using IRCAM Modalys, with pipeline orchestration done in Python.
+
+Also note that this is just a small passion project, so it's both unfinished and a little buggy.
 ## Capabilities
 
 ### Resynthesis
@@ -68,5 +70,16 @@ python src/resynthesis/synthesis/additive_synthesis.py path/to/partials.json
 ```
 
 Some scripts write outputs relative to the input file or their own source directories. Modalys tools also require the Modalys executable and are not covered by the Python dependency installation above.
-## Methodology
+
+## Requirements
+
+### Python
+- Python 3.14 or compatible version
+- Dependencies listed in `requirements.txt`
+
+### Physical modelling
+- IRCAM Modalys 4.0.0
+- Modalys executable accessible from the command line
+
+**Note:** You have to obtain IRCAM Modalys separately.
 
